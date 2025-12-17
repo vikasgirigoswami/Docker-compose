@@ -1,0 +1,44 @@
+services:
+  backend: 
+    image: kuch_bhi
+    build: .
+      #context: .
+    container_name: backend
+    volumes:
+     - .:/app  
+     - /app/node_modules             
+    networks:
+    -  mynet
+    -  nettwo
+    ports:
+    - 3000:3000
+    environment:
+    - DB_HOST=database
+    - DB_USER=vikas
+    - DB_PASSWORD=admin123
+    - DB_DATABASE=mydb
+    - DB_PORT=5432
+    depends_on:
+      database:
+        condition: service_healthy
+
+  database:
+    image: bitnami/postgresql
+    container_name: database
+    environment:
+    - POSTGRES_USER=vikas
+    - POSTGRES_PASSWORD=admin123
+    - POSTGRES_DATABASE=mydb
+    networks:
+    - mynet
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vikas -d mydb"]
+      interval: 3s
+      timeout: 3s
+      retries: 2
+
+networks:
+  mynet:
+    driver: bridge
+  nettwo:
+    driver: bridge

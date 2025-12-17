@@ -1,0 +1,5 @@
+{
+  "watch": ["."],
+  "ext": "js,json,ejs,html,css,sql",
+  "ignore": ["node_modules"]
+}
